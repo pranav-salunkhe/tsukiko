@@ -1,0 +1,36 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// This is your entire schema for both features
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 1️⃣  Original pharma leads
+model Lead {
+  id         String   @id @default(cuid())
+  name       String
+  phone      String
+  product    String
+  callStatus String   @default("pending") // pending | completed | voicemail | failed
+  outcome    String? // yes | no | unclear
+  createdAt  DateTime @default(now())
+}
+
+// 2️⃣  Tsukiko comfort calls from Telegram
+model ComfortCall {
+  id         String   @id @default(cuid())
+  telegramId String   @unique // Telegram user id
+  firstName  String
+  phone      String
+  callStatus String   @default("pending")
+  createdAt  DateTime @default(now())
+}
